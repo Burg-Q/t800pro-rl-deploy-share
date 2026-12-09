@@ -1,0 +1,186 @@
+{
+  "task": "AMP-Sim2Real-Specialized-T800Pro-v7",
+  "checkpoint": "model_15000.pt",
+  "checkpoint_sha256": "09c784c6f97a6435b4fc40d993da2d227092f4bdfa94772f097098ea9dc491b2",
+  "actor_input": 1128,
+  "actor_output": 23,
+  "history_length": 15,
+  "history_order": "term_major_oldest_to_newest",
+  "policy_dt_s": 0.01,
+  "action_clip": null,
+  "clip_embedded_in_onnx": false,
+  "previous_action": "unclipped_action",
+  "command_filter_alpha": null,
+  "command_range": {
+    "vx": [
+      -0.3,
+      0.8
+    ],
+    "vy": [
+      -0.25,
+      0.25
+    ],
+    "wz": [
+      -0.6,
+      0.6
+    ]
+  },
+  "feedback_settings": null,
+  "training_algorithm": "vendor_rl_lab.tasks.locomotion.amp.algorithms.amp:AMP",
+  "inference_observation_domain": "raw_with_embedded_normalizer",
+  "active_joint_names": [
+    "J00_HIP_PITCH_L",
+    "J01_HIP_ROLL_L",
+    "J02_HIP_YAW_L",
+    "J03_KNEE_PITCH_L",
+    "J04_ANKLE_PITCH_L",
+    "J05_ANKLE_ROLL_L",
+    "J06_HIP_PITCH_R",
+    "J07_HIP_ROLL_R",
+    "J08_HIP_YAW_R",
+    "J09_KNEE_PITCH_R",
+    "J10_ANKLE_PITCH_R",
+    "J11_ANKLE_ROLL_R",
+    "J12_TORSO_YAW",
+    "J13_SHOULDER_PITCH_L",
+    "J14_SHOULDER_ROLL_L",
+    "J15_SHOULDER_YAW_L",
+    "J16_ELBOW_PITCH_L",
+    "J17_ELBOW_YAW_L",
+    "J27_SHOULDER_PITCH_R",
+    "J28_SHOULDER_ROLL_R",
+    "J29_SHOULDER_YAW_R",
+    "J30_ELBOW_PITCH_R",
+    "J31_ELBOW_YAW_R"
+  ],
+  "hardware_clearance": false,
+  "command_slew_per_s": [
+    0.4,
+    0.4,
+    0.4
+  ],
+  "training_position_targets": {
+    "reference_limits_rad": {
+      "J00_HIP_PITCH_L": [
+        -2.829,
+        2.131
+      ],
+      "J01_HIP_ROLL_L": [
+        -0.2118,
+        1.6944
+      ],
+      "J02_HIP_YAW_L": [
+        -1.3637,
+        3.8421
+      ],
+      "J03_KNEE_PITCH_L": [
+        -0.211667,
+        2.305
+      ],
+      "J04_ANKLE_PITCH_L": [
+        -0.63068,
+        0.63068
+      ],
+      "J05_ANKLE_ROLL_L": [
+        -0.2991,
+        0.1245
+      ],
+      "J06_HIP_PITCH_R": [
+        -2.829,
+        2.131
+      ],
+      "J07_HIP_ROLL_R": [
+        -1.6944,
+        0.2118
+      ],
+      "J08_HIP_YAW_R": [
+        -3.8421,
+        1.3637
+      ],
+      "J09_KNEE_PITCH_R": [
+        -0.211667,
+        2.305
+      ],
+      "J10_ANKLE_PITCH_R": [
+        -0.63068,
+        0.63068
+      ],
+      "J11_ANKLE_ROLL_R": [
+        -0.1245,
+        0.2991
+      ],
+      "J12_TORSO_YAW": [
+        -2.76,
+        2.76
+      ],
+      "J13_SHOULDER_PITCH_L": [
+        -3.179,
+        2.393
+      ],
+      "J14_SHOULDER_ROLL_L": [
+        -0.334,
+        2.437
+      ],
+      "J15_SHOULDER_YAW_L": [
+        -2.568,
+        2.568
+      ],
+      "J16_ELBOW_PITCH_L": [
+        -2.245,
+        0.238
+      ],
+      "J17_ELBOW_YAW_L": [
+        -2.568,
+        2.568
+      ],
+      "J27_SHOULDER_PITCH_R": [
+        -3.179,
+        2.393
+      ],
+      "J28_SHOULDER_ROLL_R": [
+        -2.437,
+        0.334
+      ],
+      "J29_SHOULDER_YAW_R": [
+        -2.568,
+        2.568
+      ],
+      "J30_ELBOW_PITCH_R": [
+        -2.245,
+        0.238
+      ],
+      "J31_ELBOW_YAW_R": [
+        -2.568,
+        2.568
+      ]
+    },
+    "max_step_rad": 0.6,
+    "ankle_pitch_step_rad": 1.0,
+    "transition_time_s": 0.0
+  },
+  "gamepad": {
+    "gamepad_map": {
+      "vx": 2,
+      "vy": 3,
+      "wz": 5
+    },
+    "gamepad_sign": {
+      "vx": 1,
+      "vy": 1,
+      "wz": 1
+    },
+    "command_scale": [
+      0.8,
+      0.25,
+      0.6
+    ],
+    "command_deadband": 0.1,
+    "command_slew_limit": [
+      0.4,
+      0.4,
+      0.4
+    ],
+    "gamepad_timeout": 0.25,
+    "input_sample_period_s": 0.02
+  }
+}

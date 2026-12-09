@@ -1,0 +1,152 @@
+# =============================================================================
+# T800 Pro v7 行走策略 Sim2Real 部署配置（ROS2 joint_bridge 关节透传链路）
+# 模型: AMP-Sim2Real-Specialized-T800Pro-v7 / model_15000
+# 观测、关节和接管接口沿用旧版工程，见同名模型契约及 OFFLINE_DEPLOY.md。
+# =============================================================================
+
+policy:
+  # 模型文件（相对本配置文件所在目录）
+  model_file: "../policies/model_15000.mnn"
+  # 推理后端: mnn | onnx（AI 单元上优先 mnn，与厂商 C++ 示例一致；onnx 需 pip install onnxruntime）
+  backend: "mnn"
+  # ---- 以下字段与 model_15000.contract.json 对应 ----
+  actor_input: 1128          # 15*(23+23+23+3+3) + 3
+  actor_output: 23
+  history_length: 15
+  # 历史排布: 每个 obs 项连续 15 帧（旧→新）, 项顺序与训练 env.yaml 一致
+  #   joint_pos(23) joint_vel(23) last_action(23) base_ang_vel(3) projected_gravity(3)
+  #   之后拼接 velocity_commands(3)（无历史）
+  history_order: "term_major_oldest_to_newest"
+  policy_dt: 0.01            # 100 Hz，同时满足厂商透传推荐频率 100-500 Hz
+  action_clip: null          # contract: null（不裁剪）
+  feed_unclipped_action: true   # contract: previous_action = unclipped_action
+  obs_embedded_normalizer: true # 导出模型内嵌观测归一化 → 节点喂【原始】观测, 不做任何 scale
+
+joints:
+  # ROS2 JointCommand 数组为 43 维, 索引 i = J{i}（知识库 §10.8 Q5 强推断, 首次上机须实测核对）
+  num_joints: 43
+  # 策略控制的 23 个关节（顺序 = 策略动作维度顺序, 与 contract active_joint_names 一致）
+  active_joint_names:
+    [J00_HIP_PITCH_L, J01_HIP_ROLL_L, J02_HIP_YAW_L, J03_KNEE_PITCH_L, J04_ANKLE_PITCH_L, J05_ANKLE_ROLL_L,
+     J06_HIP_PITCH_R, J07_HIP_ROLL_R, J08_HIP_YAW_R, J09_KNEE_PITCH_R, J10_ANKLE_PITCH_R, J11_ANKLE_ROLL_R,
+     J12_TORSO_YAW,
+     J13_SHOULDER_PITCH_L, J14_SHOULDER_ROLL_L, J15_SHOULDER_YAW_L, J16_ELBOW_PITCH_L, J17_ELBOW_YAW_L,
+     J27_SHOULDER_PITCH_R, J28_SHOULDER_ROLL_R, J29_SHOULDER_YAW_R, J30_ELBOW_PITCH_R, J31_ELBOW_YAW_R]
+  # 上述关节在 43 维数组中的下标
+  active_joint_idx: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 27, 28, 29, 30, 31]
+
+  # 43 维默认关节角（v7_rl_lab.yaml default_joint_q, limb 顺序:
+  # 左腿0-5 右腿6-11 腰12 左臂13-19 左手20-26 右臂27-33 右手34-40 头41-42）
+  default_joint_q: [
+    -0.06, 0.0, 0.0, 0.12, -0.06, 0.0,      # 左腿
+    -0.06, 0.0, 0.0, 0.12, -0.06, 0.0,      # 右腿
+    0.0,                                      # J12 腰
+    0.0, 0.15, 0.0, -0.25, 0.0, 0.0, 0.0,    # 左臂(含腕 J18/J19)
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,        # 左手
+    0.0, -0.15, 0.0, -0.25, 0.0, 0.0, 0.0,   # 右臂(含腕 J32/J33)
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,        # 右手
+    0.0, 0.0]                                 # 头
+
+  # 43 维 kp/kd（v7_rl_lab.yaml joint_kp/joint_kd, = 训练 ActorCritic PD 参数）
+  joint_kp: [
+    180, 100, 100, 180, 40, 40,
+    180, 100, 100, 180, 40, 40,
+    100,
+    60, 50, 50, 60, 50, 30, 30,
+    5, 5, 5, 5, 5, 5, 5,
+    60, 50, 50, 60, 50, 30, 30,
+    5, 5, 5, 5, 5, 5, 5,
+    100, 100]
+  joint_kd: [
+    5.0, 3.0, 3.0, 5.0, 0.3, 0.3,
+    5.0, 3.0, 3.0, 5.0, 0.3, 0.3,
+    5.0,
+    1.8, 1.5, 1.5, 1.8, 1.2, 0.8, 0.8,
+    0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01,
+    1.8, 1.5, 1.5, 1.8, 1.2, 0.8, 0.8,
+    0.01, 0.01, 0.01, 0.01, 0.01, 0.01, 0.01,
+    1.0, 1.0]
+
+  # 23 维 action_scale（策略动作 → 关节增量, 与训练 env.yaml actions.joint_pos.scale 正则一致）
+  action_scale: [
+    0.5, 0.2, 0.2, 0.5, 0.5, 0.2,      # 左腿
+    0.5, 0.2, 0.2, 0.5, 0.5, 0.2,      # 右腿
+    0.2,                                 # J12 腰
+    0.2, 0.2, 0.05, 0.2, 0.05,          # 左臂 5 关节
+    0.2, 0.2, 0.05, 0.2, 0.05]          # 右臂 5 关节
+
+  # 非策略控制的 20 个关节（双腕/双手/头）的兜底行为:
+  #   entry  = 保持进入透传时刻的实际位置（推荐, 无跳变）
+  #   default= 保持 default_joint_q
+  non_active_joints: "entry"
+
+  # 43 维物理行程，以 T800 Pro 43 DoF URDF 为准。
+  joint_limits_lower: [
+    -2.879, -0.2618, -1.4137, -0.261667, -0.68068, -0.3491,
+    -2.879, -1.7444, -3.8921, -0.261667, -0.68068, -0.1745,
+    -2.81,
+    -3.229, -0.384, -2.618, -2.295, -2.618,
+    -0.436, -1.047,
+    -2.007, 0.0, 0.0, -1.6929, -1.85, -1.6929, -1.85,
+    -3.229, -2.487, -2.618, -2.295, -2.618,
+    -0.436, -0.611,
+    0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+    -0.523, -1.222]
+  joint_limits_upper: [
+    2.181, 1.7444, 3.8921, 2.355, 0.68068, 0.1745,
+    2.181, 0.2618, 1.4137, 2.355, 0.68068, 0.3491,
+    2.81,
+    2.443, 2.487, 2.618, 0.288, 2.618,
+    0.436, 0.611,
+    0.0, 1.5708, 1.5708, 0.0, 0.0, 0.0, 0.0,
+    2.443, 0.384, 2.618, 0.288, 2.618,
+    0.436, 1.047,
+    2.007, 1.5708, 1.5708, 1.6929, 1.85, 1.6929, 1.85,
+    0.523, 1.222]
+  # 策略目标按 [lower+margin, upper-margin] 限幅；实测保持目标使用 URDF 原始范围。
+  # 未配置独立的 PD 参考角范围时，沿用机械行程内缩边界。
+  joint_limit_margin: 0.05
+  # 只填现场验证过的范围，键为 43 轴消息下标，值为 [min, max] rad。
+  pd_reference_limits_rad: {}
+
+commands:
+  # 前推满杆对应 +0.50 m/s。后拉约六成杆量即达到 -0.30 m/s。
+  command_range: {vx: [-0.30, 0.50], vy: [0.0, 0.0], wz: [0.0, 0.0]}
+  command_scale: [0.50, 0.0, 0.0]     # [vx m/s, vy m/s, wz rad/s] 每单位杆量的增量
+  command_deadband: 0.10              # 手柄死区（杆量比例）
+  # 指令斜坡限速: 每秒最大变化量, 防止指令阶跃（vx: m/s, wz: rad/s）
+  command_slew_limit: [0.4, 0.4, 0.4]
+  # 手柄模拟量下标（GamepadKeys.msg analog_states: LT=0 RT=1 LSTICK_X=2 LSTICK_Y=3 RSTICK_X=4 RSTICK_Y=5）
+  # F710 现场实测与厂商 rl_basic 示例一致：前后=X，左右=Y，前推和左推为正。
+  gamepad_map: {vx: 2, vy: 3, wz: 5}
+  gamepad_sign: {vx: 1, vy: 1, wz: 1}  # 单轴方向相反时，按现场杆量将对应项设为 -1。
+  # 杆量超时或无效时，按斜坡减至零；可用原始手柄话题核对实际更新周期。
+  gamepad_timeout: 0.25
+  # 刚进入透传/保持阶段时指令强制为 0（站立）
+  zero_command_during_hold: true
+
+safety:
+  max_cmd_step_rad: 0.60
+  max_ankle_cmd_step_rad: 1.0
+  hold_time: 0.0
+  # 从首帧实测姿态平滑接入策略。
+  transition_time: 0.30
+  # 进入透传时把 15 帧观测历史全部预填充为当前实测帧(动作历史置零)。
+  prefill_history: true
+  # ------------------------------------------------------------------------------
+  # /hardware/joint_state 或 /hardware/imu_info 单帧超过该时长未更新 → 跳过该周期
+  obs_timeout: 0.1
+  # 观测持续超时或无效达到该时长 → FAULT 锁存。
+  obs_timeout_fault: 1.0
+  # motion_state 最长接收间隔（秒），超时后停发并锁存。
+  motion_timeout: 2.0
+  # 状态门控: motion_state != joint_bridge 时绝不发布命令
+  gating_state: "joint_bridge"
+  # 旧版跳变保护阈值。启用 max_*_cmd_step_rad 的策略轴按上面的逐帧截断。
+  max_cmd_jump: 0.5
+
+imu:
+  # 保留厂商零偏置作为参考。节点直接使用 ROS2 四元数和角速度。
+  imu_install_bias: [0.0, 0.0, 0.0]
+  # ⚠️ ImuInfo.angular_velocity 的坐标系(机体系/IMU系)与训练 base_ang_vel 的对应关系
+  #    厂商未说明, 首次上机吊架下用受控旋转核对轴向与符号。

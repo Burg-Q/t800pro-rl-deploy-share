@@ -1,0 +1,4 @@
+.DS_Store
+*.bag
+*.mcap
+__pycache__/

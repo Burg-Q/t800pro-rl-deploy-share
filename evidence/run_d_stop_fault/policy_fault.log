@@ -1,0 +1,73 @@
+CPU Group: [ 8  9  10  11  4  5  6  7  0  1  2  3 ], 115200 - 2201600
+The device supports: i8sdot:1, fp16:1, i8mm: 0, sve2: 0, sme2: 0, perfCores: 0
+MNN use high precision
+[INFO] [rl_policy_runner]: 策略加载成功: t800pro_walk_v7_19999.mnn (backend=mnn, in=1128, out=23, dt=0.01)
+[INFO] [rl_policy_runner]: 记录仪已开启: <workspace>/<old_deploy>/runs/<run_id>/policy.csv
+[INFO] [rl_policy_runner]: 手柄映射（下标/符号）: vx=2(+1), vy=3(+1), wz=5(+1)
+[INFO] [rl_policy_runner]: 节点就绪: 门控状态=joint_bridge, hold=0.0s, transition=0.3s, prefill=True, sim_ankles=False, legacy_max_cmd_jump=0.5 rad, dry_run=False, hold_position=False, support_handoff=True, orin_support_handoff=True
+[INFO] [rl_policy_runner]: 通用单帧参考角限幅: 0.600 rad，超出时截断并继续发布
+[INFO] [rl_policy_runner]: J04/J10 单帧参考角限幅: 1.000 rad，超出时截断并继续发布
+[INFO] [rl_policy_runner]: motion_state: None -> pd_stand
+[INFO] [rl_policy_runner]: 原厂站立指令就绪: 43 轴 CLASSIC_PARSER
+[INFO] [rl_policy_runner]: 站立支撑样本就绪: J00–J11 实测力矩
+[INFO] [rl_policy_runner]: motion_state: pd_stand -> joint_bridge
+[INFO] [rl_policy_runner]: 开始接管: hold=0.0s, transition=0.3s, entry_limit_delta=0.0000 rad, g_proj=[ 0.01875424  0.00317037 -0.9998191 ], |w|=0.003
+[INFO] [rl_policy_runner]: 支撑衔接 J00–J11: 站立实测力矩=[1.482421875, 3.0830078125, 0.8056640625, 7.412109375, 10.839122238898694, -6.60909803617594, 2.96484375, -3.0830078125, 0.2685546875, 5.9296875, 6.472119424770681, 3.781433421184346] N·m, 样本年龄=10.2 ms
+[INFO] [rl_policy_runner]: 过渡完成，策略全量输出
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.36ms loop_max=30.25ms tick=1.67ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.79ms loop_max=12.56ms tick=1.72ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.01ms loop_max=12.25ms tick=1.88ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.85ms loop_max=17.48ms tick=1.53ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.77ms loop_max=11.30ms tick=1.60ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.82ms loop_max=17.29ms tick=1.59ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.04ms loop_max=13.83ms tick=1.81ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.47ms loop_max=17.47ms tick=1.87ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=8.81ms loop_max=13.57ms tick=1.74ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=0.95ms loop_max=34.28ms tick=1.66ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.59ms loop_max=15.25ms tick=3.67ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.27ms loop_max=12.12ms tick=2.65ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.25ms loop_max=19.11ms tick=3.98ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.60ms loop_max=17.88ms tick=1.89ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=5.26ms loop_max=16.05ms tick=2.01ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.61ms loop_max=11.53ms tick=1.69ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.44ms loop_max=12.23ms tick=1.62ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=9.86ms loop_max=12.77ms tick=1.73ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.20ms loop_max=15.61ms tick=1.66ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.37ms loop_max=12.49ms tick=1.59ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.65ms loop_max=28.21ms tick=4.16ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.08ms loop_max=25.07ms tick=1.51ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.48ms loop_max=15.00ms tick=3.68ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.40ms loop_max=12.73ms tick=1.68ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.76ms loop_max=17.41ms tick=1.74ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.97ms loop_max=17.76ms tick=1.64ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.25ms loop_max=17.77ms tick=2.02ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.53ms loop_max=12.89ms tick=1.41ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=4.52ms loop_max=20.61ms tick=4.11ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=4.65ms loop_max=40.08ms tick=3.92ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=4.52ms loop_max=17.61ms tick=2.77ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.72ms loop_max=15.82ms tick=3.19ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.55ms loop_max=16.32ms tick=3.96ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.35ms loop_max=15.86ms tick=1.75ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.14ms loop_max=13.65ms tick=1.73ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.57ms loop_max=15.21ms tick=1.62ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.20,+0.00,+0.00) infer_max=1.59ms loop_max=12.52ms tick=1.65ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.60,+0.00,+0.00) infer_max=1.18ms loop_max=17.57ms tick=1.51ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.68,+0.00,+0.00) infer_max=1.61ms loop_max=17.33ms tick=3.51ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.76,+0.00,+0.00) infer_max=2.60ms loop_max=23.16ms tick=1.71ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.67,+0.00,+0.00) infer_max=2.53ms loop_max=12.21ms tick=3.09ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.41,+0.00,+0.00) infer_max=2.70ms loop_max=14.42ms tick=7.14ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.01,+0.00,+0.00) infer_max=2.77ms loop_max=12.64ms tick=4.97ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.52ms loop_max=18.74ms tick=1.83ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.22,+0.00,+0.00) infer_max=2.54ms loop_max=13.83ms tick=1.48ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.21,+0.00,+0.00) infer_max=1.99ms loop_max=11.91ms tick=1.88ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.21,+0.00,+0.00) infer_max=1.81ms loop_max=12.78ms tick=1.79ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.29ms loop_max=17.33ms tick=2.94ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=4.41ms loop_max=16.09ms tick=3.46ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=5.80ms loop_max=17.93ms tick=2.13ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=8.92ms loop_max=16.18ms tick=2.45ms
+[INFO] [rl_policy_runner]: motion_state: joint_bridge -> idle
+[INFO] [rl_policy_runner]: 已离开透传态，复位节点并停止发布
+[INFO] [rl_policy_runner]: motion_state: idle -> passive
+[INFO] [rl_policy_runner]: motion_state: passive -> pd_stand
+[INFO] [rl_policy_runner]: 原厂站立指令就绪: 43 轴 CLASSIC_PARSER
+[INFO] [rl_policy_runner]: 站立支撑样本就绪: J00–J11 实测力矩

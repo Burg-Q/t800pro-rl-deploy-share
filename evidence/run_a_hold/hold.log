@@ -1,0 +1,28 @@
+CPU Group: [ 8  9  10  11  4  5  6  7  0  1  2  3 ], 115200 - 2201600
+The device supports: i8sdot:1, fp16:1, i8mm: 0, sve2: 0, sme2: 0, perfCores: 0
+MNN use high precision
+[INFO] [rl_policy_runner]: 策略加载成功: model_15000.mnn (backend=mnn, in=1128, out=23, dt=0.01)
+[INFO] [rl_policy_runner]: 记录仪已开启: <workspace>/<deploy_dir>/runs/run_a_hold/hold.csv
+[INFO] [rl_policy_runner]: 手柄映射（下标/符号）: vx=2(+1), vy=3(+1), wz=5(+1)
+[INFO] [rl_policy_runner]: 入模速度范围: vx=[-0.30,+0.50], vy=[+0.00,+0.00], wz=[+0.00,+0.00]
+[INFO] [rl_policy_runner]: 节点就绪: 门控状态=joint_bridge, hold=0.0s, transition=0.3s, prefill=True, sim_ankles=False, legacy_max_cmd_jump=0.5 rad, dry_run=False, hold_position=True, support_handoff=False, orin_support_handoff=False
+[INFO] [rl_policy_runner]: J04/J10 候选目标单帧跳变阈值: 0.500 / 0.500 rad
+[INFO] [rl_policy_runner]: motion_state: None -> pd_stand
+[INFO] [rl_policy_runner]: 原厂站立指令就绪: 43 轴 CLASSIC_PARSER
+[INFO] [rl_policy_runner]: motion_state: pd_stand -> joint_bridge
+[INFO] [rl_policy_runner]: 保持接管使用原厂 CLASSIC_PARSER 站立指令
+[INFO] [rl_policy_runner]: 开始接管: hold=0.0s, transition=0.3s, entry_target_delta=0.0560 rad, g_proj=[ 0.00992751  0.00128495 -0.9999499 ], |w|=0.003
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=34.76ms tick=1.05ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=12.83ms tick=1.53ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=14.85ms tick=2.40ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=25.64ms tick=0.83ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=14.64ms tick=2.00ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=13.84ms tick=1.26ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=34.30ms tick=2.61ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=18.13ms tick=0.88ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=16.93ms tick=0.82ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=17.89ms tick=0.89ms
+[INFO] [rl_policy_runner]: [stats] phase=HOLD cmd=(+0.00,+0.00,+0.00) infer_max=0.00ms loop_max=11.52ms tick=0.99ms
+[INFO] [rl_policy_runner]: motion_state: joint_bridge -> pd_stand
+[INFO] [rl_policy_runner]: 已离开透传态，复位节点并停止发布
+[INFO] [rl_policy_runner]: 原厂站立指令就绪: 43 轴 CLASSIC_PARSER

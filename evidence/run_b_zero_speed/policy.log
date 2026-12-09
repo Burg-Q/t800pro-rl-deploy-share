@@ -1,0 +1,33 @@
+CPU Group: [ 8  9  10  11  4  5  6  7  0  1  2  3 ], 115200 - 2201600
+The device supports: i8sdot:1, fp16:1, i8mm: 0, sve2: 0, sme2: 0, perfCores: 0
+MNN use high precision
+[INFO] [rl_policy_runner]: 策略加载成功: model_15000.mnn (backend=mnn, in=1128, out=23, dt=0.01)
+[INFO] [rl_policy_runner]: 记录仪已开启: <workspace>/<deploy_dir>/runs/run_b_zero_speed/policy.csv
+[INFO] [rl_policy_runner]: 手柄映射（下标/符号）: vx=2(+1), vy=3(+1), wz=5(+1)
+[INFO] [rl_policy_runner]: 入模速度范围: vx=[-0.30,+0.50], vy=[+0.00,+0.00], wz=[+0.00,+0.00]
+[INFO] [rl_policy_runner]: 节点就绪: 门控状态=joint_bridge, hold=0.0s, transition=0.3s, prefill=True, sim_ankles=False, legacy_max_cmd_jump=0.5 rad, dry_run=False, hold_position=False, support_handoff=True, orin_support_handoff=True
+[INFO] [rl_policy_runner]: 通用单帧参考角限幅: 0.600 rad，超出时截断并继续发布
+[INFO] [rl_policy_runner]: J04/J10 单帧参考角限幅: 1.000 rad，超出时截断并继续发布
+[INFO] [rl_policy_runner]: motion_state: None -> pd_stand
+[INFO] [rl_policy_runner]: 原厂站立指令就绪: 43 轴 CLASSIC_PARSER
+[INFO] [rl_policy_runner]: 站立支撑样本就绪: J00–J11 实测力矩
+[INFO] [rl_policy_runner]: motion_state: pd_stand -> joint_bridge
+[INFO] [rl_policy_runner]: 开始接管: hold=0.0s, transition=0.3s, entry_limit_delta=0.0000 rad, g_proj=[ 1.75441725e-02  6.01732092e-04 -9.99845908e-01], |w|=0.004
+[INFO] [rl_policy_runner]: 支撑衔接 J00–J11: 站立实测力矩=[-0.494140625, 0.66064453125, -0.0, 12.1064453125, 11.803485376992743, -5.963416813677943, -0.2470703125, -4.404296875, 0.40283203125, 11.859375, 11.823701213553916, 7.210673926268812] N·m, 样本年龄=7.1 ms
+[INFO] [rl_policy_runner]: 过渡完成，策略全量输出
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=10.26ms loop_max=19.63ms tick=6.23ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.48ms loop_max=18.73ms tick=4.70ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.40ms loop_max=12.53ms tick=3.26ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=9.12ms loop_max=13.97ms tick=3.05ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=3.67ms loop_max=13.05ms tick=2.01ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.90ms loop_max=32.40ms tick=4.20ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=8.44ms loop_max=19.24ms tick=1.99ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=7.71ms loop_max=16.02ms tick=1.76ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.85ms loop_max=20.57ms tick=1.79ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=1.20ms loop_max=12.80ms tick=1.86ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.07ms loop_max=18.63ms tick=1.76ms
+[INFO] [rl_policy_runner]: [stats] phase=POLICY cmd=(+0.00,+0.00,+0.00) infer_max=2.17ms loop_max=12.01ms tick=3.89ms
+[INFO] [rl_policy_runner]: motion_state: joint_bridge -> pd_stand
+[INFO] [rl_policy_runner]: 已离开透传态，复位节点并停止发布
+[INFO] [rl_policy_runner]: 原厂站立指令就绪: 43 轴 CLASSIC_PARSER
+[INFO] [rl_policy_runner]: 站立支撑样本就绪: J00–J11 实测力矩
